@@ -2,7 +2,7 @@ name: Build
 
 on:
   push:
-    branches: ["main"]
+    branches: ["main", "6.10"]
   pull_request:
   workflow_dispatch:
 
@@ -26,10 +26,10 @@ jobs:
 
       - name: Bundle
         run: |
-          flatpak build-bundle --runtime repo org.kde.KStyle.BreezeNG.flatpak org.kde.KStyle.BreezeNG 6.11
+          flatpak build-bundle --runtime repo org.kde.KStyle.BreezeNG.flatpak org.kde.KStyle.BreezeNG 6.10
 
       - name: Upload the bundle
         uses: actions/upload-artifact@v4
         with:
-          name: org.kde.KStyle.BreezeNG-6.11
+          name: org.kde.KStyle.BreezeNG-6.10
           path: org.kde.KStyle.BreezeNG.flatpak

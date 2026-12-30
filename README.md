@@ -13,7 +13,7 @@ Window decorations are drawn by KWin outside the sandbox: they are not part of t
 
 ## Runtime version
 
-The extension's branch must match the runtime of the applications: `6.11` here. For an application on another
+The extension's branch must match the runtime of the applications: `6.10` on this branch (`6.11` on `main`). For an application on another
 runtime (`flatpak info <app-id>` shows it), change `branch` and `runtime-version` in the manifest and build again.
 
 ## Build and install
