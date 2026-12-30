@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="addon">
+  <id>org.kde.KStyle.BreezeNG</id>
+  <extends>org.kde.Platform</extends>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-2.0-or-later</project_license>
+  <name>Breeze NG KStyle</name>
+  <summary>Breeze NG widget style for KDE Flatpak applications</summary>
+  <description>
+    <p>Breeze NG is a fork of KDE's Breeze widget style with three looks: Soft, Glass and Aurora Glass. This extension brings it to Flatpak applications built on the KDE runtime, together with Aurora's Qt Quick Controls style and Kirigami platform plugin.</p>
+  </description>
+  <url type="homepage">https://github.com/Morzilla/breeze-ng</url>
+  <releases>
+    <release version="6.7.5" date="2026-12-30"/>
+  </releases>
+</component>

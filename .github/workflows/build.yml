@@ -1,0 +1,35 @@
+name: Build
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Flatpak and flatpak-builder
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y flatpak flatpak-builder
+          flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+
+      - name: Build the extension
+        run: |
+          flatpak-builder --user --install-deps-from=flathub --disable-rofiles-fuse \
+            --repo=repo --force-clean build org.kde.KStyle.BreezeNG.json
+
+      - name: Bundle
+        run: |
+          flatpak build-bundle --runtime repo org.kde.KStyle.BreezeNG.flatpak org.kde.KStyle.BreezeNG 6.11
+
+      - name: Upload the bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: org.kde.KStyle.BreezeNG-6.11
+          path: org.kde.KStyle.BreezeNG.flatpak

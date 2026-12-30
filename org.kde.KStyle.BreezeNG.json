@@ -1,0 +1,81 @@
+{
+  "id": "org.kde.KStyle.BreezeNG",
+  "branch": "6.11",
+  "runtime": "org.kde.Platform",
+  "runtime-version": "6.11",
+  "sdk": "org.kde.Sdk",
+  "build-extension": true,
+  "separate-locales": false,
+  "appstream-compose": false,
+  "build-options": {
+    "prefix": "/usr/share/runtime/lib/plugins/BreezeNG"
+  },
+  "cleanup": [
+    "/bin",
+    "/include",
+    "/lib/cmake",
+    "/kstyle_config",
+    "/share/locale",
+    "/share/applications",
+    "/share/color-schemes",
+    "/share/icons",
+    "/share/QtCurve",
+    "/share/wallpapers"
+  ],
+  "modules": [
+    {
+      "name": "breeze-ng",
+      "buildsystem": "cmake-ninja",
+      "builddir": true,
+      "config-opts": [
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DBUILD_QT5=OFF",
+        "-DBUILD_QT6=ON",
+        "-DWITH_DECORATIONS=OFF",
+        "-DWITH_WALLPAPERS=OFF",
+        "-DBUILD_CURSOR=OFF",
+        "-DBUILD_TESTING=OFF",
+        "-DKDE_INSTALL_QTPLUGINDIR=/usr/share/runtime/lib/plugins/BreezeNG"
+      ],
+      "sources": [
+        {
+          "type": "git",
+          "url": "https://github.com/Morzilla/breeze-ng.git",
+          "branch": "ng",
+          "commit": "bda4e17ffda057059f7af79b1f8f9f33c8b13288"
+        }
+      ]
+    },
+    {
+      "name": "breeze-ng-kirigami",
+      "buildsystem": "cmake-ninja",
+      "builddir": true,
+      "subdir": "ng/kirigami-platform",
+      "config-opts": [
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_INSTALL_LIBDIR=lib"
+      ],
+      "sources": [
+        {
+          "type": "git",
+          "url": "https://github.com/Morzilla/breeze-ng.git",
+          "branch": "ng",
+          "commit": "bda4e17ffda057059f7af79b1f8f9f33c8b13288"
+        }
+      ]
+    },
+    {
+      "name": "metainfo",
+      "buildsystem": "simple",
+      "build-commands": [
+        "install -Dm644 ${FLATPAK_ID}.metainfo.xml -t ${FLATPAK_DEST}/share/metainfo/"
+      ],
+      "sources": [
+        {
+          "type": "file",
+          "path": "org.kde.KStyle.BreezeNG.metainfo.xml"
+        }
+      ]
+    }
+  ]
+}
